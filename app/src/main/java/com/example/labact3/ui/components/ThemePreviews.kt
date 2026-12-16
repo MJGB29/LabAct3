@@ -1,4 +1,4 @@
-package com.example.labact3.components
+package com.example.labact3.ui.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
@@ -13,15 +13,16 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.labact3.ui.theme.AppTheme
 @Preview(name = "Light", showBackground = true)
-@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground = true)
+@Preview(name = "Dark", uiMode = Configuration.UI_MODE_NIGHT_YES, showBackground =
+    true)
 annotation class ThemePreviews
-
 @ThemePreviews
 @Composable
 private fun KitButtonPreview() {
     AppTheme(dynamicColor = false) {
         Surface {
-            Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(Modifier.padding(16.dp), horizontalArrangement =
+                Arrangement.spacedBy(8.dp)) {
                 KitButton("Filled", onClick = {})
                 KitButton("Tonal", onClick = {}, style = KitButtonStyle.Tonal)
                 KitButton("Outlined", onClick = {}, style = KitButtonStyle.Outlined)

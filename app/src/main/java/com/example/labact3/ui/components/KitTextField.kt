@@ -1,4 +1,4 @@
-package com.example.labact3.components
+package com.example.labact3.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Icon
@@ -18,5 +18,16 @@ fun KitTextField(
     errorMessage: String? = null,
     leadingIcon: ImageVector? = null
 ) {
-    OutlinedTextField(value = value, onValueChange = onValueChange, label = { Text(label) }, leadingIcon = leadingIcon?.let { icon -> { Icon(icon, contentDescription = null) } }, isError = errorMessage != null, supportingText = errorMessage?.let { msg -> { Text(msg) } }, singleLine = true, shape = MaterialTheme.shapes.small, modifier = modifier.fillMaxWidth())
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        leadingIcon = leadingIcon?.let { icon -> { Icon(icon, contentDescription =
+            null) } },
+        isError = errorMessage != null,
+        supportingText = errorMessage?.let { msg -> { Text(msg) } },
+        singleLine = true,
+        shape = MaterialTheme.shapes.small,
+        modifier = modifier.fillMaxWidth()
+    )
 }
