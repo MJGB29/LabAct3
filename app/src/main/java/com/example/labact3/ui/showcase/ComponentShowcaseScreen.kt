@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.labact3.ui.components.KitButton
 import com.example.labact3.ui.components.KitButtonStyle
 import com.example.labact3.ui.components.KitCard
+import com.example.labact3.ui.components.KitSearchBar
 import com.example.labact3.ui.components.KitTextField
 import com.example.labact3.ui.components.Status
 import com.example.labact3.ui.components.StatusChip
@@ -32,6 +33,7 @@ fun ComponentShowcaseScreen(
     onDynamicChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    var query by rememberSaveable { mutableStateOf("") }
     var name by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
@@ -61,6 +63,11 @@ fun ComponentShowcaseScreen(
                 onValueChange = { name = it },
                 label = "Your name",
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
+            )
+
+            KitSearchBar(
+                value = query,
+                onValueChange = { query = it }
             )
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
