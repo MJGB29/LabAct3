@@ -19,6 +19,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.labact3.ui.showcase.ComponentShowcaseScreen
 import com.example.labact3.ui.theme.AppTheme
 import com.example.labact3.ui.theme.LabAct3Theme
 
@@ -29,14 +30,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             var useDynamic by rememberSaveable { mutableStateOf(true) }
             AppTheme(dynamicColor = useDynamic) {
-                Surface {
-                    Text(
-                                "Bernal, Mars Jairus G.",
-                        modifier = Modifier.padding(16.dp),
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
+                ComponentShowcaseScreen(
+                    useDynamic = useDynamic,
+                    onDynamicChange = { useDynamic = it }
+                )
             }
         }
     }
